@@ -11,8 +11,8 @@ For å markere hvor, og hvilke widgets som skal tegnes foreslår jeg et `<div>` 
 ```html
 <div
       class="sammenligning-widget"
-      data-widget-name="interesser"
-      data-uno-id="u_sykepleier"
+      data-widget-name="sektor"
+      data-uno-id="y_sykepleier"
     ></div>
 ```
 

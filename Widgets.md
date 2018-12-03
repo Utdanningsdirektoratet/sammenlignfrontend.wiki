@@ -4,7 +4,7 @@ Det er hundrevis av måter å gjøre dette på, alle med fordeler og ulemper. Je
 
 Et sted på siden (fortrinsvis sist i `<body>`) må følgend script inkluderes
 ```html
-<script source="//udir.ivarne.com/widget.js" async />
+<script src="//udir.ivarne.com/widget.js" async></script>
 ```
 
 For å markere hvor, og hvilke widgets som skal tegnes foreslår jeg et `<div>` element med `data-` attributter eg:

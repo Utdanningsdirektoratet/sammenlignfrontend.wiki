@@ -13,6 +13,7 @@ For å markere hvor, og hvilke widgets som skal tegnes foreslår jeg et `<div>` 
       class="sammenligning-widget"
       data-widget-name="sektor"
       data-uno-id="y_sykepleier"
+      lang="nb"
     ></div>
 ```
 

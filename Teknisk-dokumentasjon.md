@@ -1,0 +1,32 @@
+Vi har brukt et forholdsvis standard oppsett med [create-react-app](https://github.com/facebook/create-react-app) versjon 2 med typescript støtte
+
+
+## Create React app:
+* Typescript
+* CSS modules med SCSS (for å sørge for at alle css klassenavn blir unike og ikke kræsjer med eventuelle klassenavn når det inkluderes som en widget)
+* SVG ikoner fra FontAwesome importert som react komponenter (svgr, import{ReactComponent as Icon} from './Icon.svg')
+* react-app-polyfill for å støtte IE 11 (kan fjernes når det ikke er interresant lenger)
+
+## Ekstra biblioteker fra npm
+* react-router-dom
+* react-modal
+* d3
+* react-plotly
+
+## Visualiseringer/grafer
+Vi har valgt ulike teknologier til ulike visualiseringer. De enkleste har vi laget i ren html og css, de som enkelt tegnes ut på et koordinatsystem har vi generert svg i react, mens de mer avanserte har blitt laget i 3. parts løsninger som d3 og plotly.
+
+## Widgets
+Create react app oppsettet har ikke noe standard widget funksjonalitet, og gjør det knotete å lage en egen bundle for widget bruk. Siden mesteparten av koden som bundles fra dette prosjektet er plotly/d3 er det en minimal besparelse å ha sparate bundler for widgets og hovedsiden, så vi lager bare en bundle.
+
+## Viktige filer
+* `/index.tsx` - entry point for webpack. Her rendrer react `<App/>` på `<div id="udir_sammenligning_8rBHo7hGy"/>` og `<Widget/>` på <div class="widget".../>
+* `/App.tsx` - entry point for applikasjonen. Her konfigureres routing og vi initialiser `appContext`, `lang`
+* 
+
+### Oversettelse
+Siden alle api requests må sendes på nytt når språket endres, lagrer vi språk i en global variabel som er gjemt i `/src/components/app/Translate.tsx` og kun brukes i den fila som eksporterer funksjonalitet som brukes ellers. Eksportene er:
+* `getLang()/setLang()` som brukes i `LanguagePicker` for at brukeren skal kunne se og endre språk.
+* `<Translate nb="Du har %number% valgte utdanninger" replacements={{"%number%": 6}}/>` Som brukes alle steder der en tekst som bør oversettes (eventuelt med erstattninger)
+* `TranslateString("Du har %number% valgte utdanninger", {"%number%": 6})`, for de få stedene der man trenger en funksjon og ikke en komponent (eg, `aria-` properties)
+* `TranslateRoot` komponent som sørger for at hele siden rendres på nytt (med alle `componentDidMount` og `fetch` kall når språket endres)

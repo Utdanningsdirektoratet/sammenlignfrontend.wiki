@@ -1,6 +1,4 @@
-# Grunnlegende oppsett for widget
-
-Det er hundrevis av måter å gjøre dette på, alle med fordeler og ulemper. Jeg tenker vi bør gjøre det enkelt og brukervenlig uten noen innsats i å lage gui for en embed script generator, og da er kanskje det følgende en god ide.
+Det er hundrevis av måter å implementere widgets på, alle med fordeler og ulemper. Jeg tenker vi bør gjøre det enkelt og brukervenlig uten noen innsats i å lage gui for en embed script generator, og da er kanskje det følgende en god ide.
 
 Et sted på siden (fortrinsvis sist i `<body>`) må følgend script inkluderes
 ```html

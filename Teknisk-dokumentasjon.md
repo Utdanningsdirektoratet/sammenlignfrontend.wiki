@@ -19,10 +19,12 @@ Vi har valgt ulike teknologier til ulike visualiseringer. De enkleste har vi lag
 ## Widgets
 Create react app oppsettet har ikke noe standard widget funksjonalitet, og gjør det knotete å lage en egen bundle for widget bruk. Siden mesteparten av koden som bundles fra dette prosjektet er plotly/d3 er det en minimal besparelse å ha sparate bundler for widgets og hovedsiden, så vi lager bare en bundle.
 
-## Viktige filer
+## Viktige filer/mapper
 * `/index.tsx` - entry point for webpack. Her rendrer react `<App/>` på `<div id="udir_sammenligning_8rBHo7hGy"/>` og `<Widget/>` på <div class="widget".../>
 * `/App.tsx` - entry point for applikasjonen. Her konfigureres routing og vi initialiser `appContext`, `lang`
-* 
+* `/Widget.tsx` - entry point hvordan applikasjonen skal rendres når den inkluderes som en widget.
+* `/src/components/comparisonsConfig/` Konfigurering og oppsett av de enkle widgetene for `Utdanning.tsx` og `Yrke.tsx` 
+* `/src/components/visualizations/` Komponenter som brukes for å bygge opp visualiseringene.
 
 ### Oversettelse
 Siden alle api requests må sendes på nytt når språket endres, lagrer vi språk i en global variabel som er gjemt i `/src/components/app/Translate.tsx` og kun brukes i den fila som eksporterer funksjonalitet som brukes ellers. Eksportene er:

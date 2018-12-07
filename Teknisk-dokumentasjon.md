@@ -18,6 +18,8 @@ Vi har valgt ulike teknologier til ulike visualiseringer. De enkleste har vi lag
 ## Widgets
 Create react app oppsettet har ikke noe standard widget funksjonalitet, og gjør det knotete å lage en egen bundle for widget bruk. Siden mesteparten av koden som bundles fra dette prosjektet er plotly/d3 er det en minimal besparelse å ha sparate bundler for widgets og hovedsiden, så vi lager bare en bundle.
 
+Løsningen vi valgte å gå for er scripteet `/src/scripts/widget_generator.js` som leser `/build/asset_manifest.json` og genererer `/build/udir_sammenlign_widget.js`. Når `udir_sammenlign_widget.js` blir inkludert på en tredjepart side, vil den legge til script tags på body, og style sheet tags på head slik at all koden for widget blir lastet og kjørt.
+
 ## Viktige filer/mapper
 * `/index.tsx` - entry point for webpack. Her rendrer react `<App/>` på `<div id="udir_sammenligning_root_8rBHo7hGy"/>` og `<Widget/>` på <div class="widget".../>
 * `/App.tsx` - entry point for applikasjonen. Her konfigureres routing og vi initialiser `appContext`, `lang`

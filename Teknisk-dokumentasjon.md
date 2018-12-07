@@ -1,6 +1,5 @@
 Vi har brukt et forholdsvis standard oppsett med [create-react-app](https://github.com/facebook/create-react-app) versjon 2 med typescript støtte
 
-
 ## Create React app:
 * Typescript
 * CSS modules med SCSS (for å sørge for at alle css klassenavn blir unike og ikke kræsjer med eventuelle klassenavn når det inkluderes som en widget)
@@ -8,7 +7,7 @@ Vi har brukt et forholdsvis standard oppsett med [create-react-app](https://gith
 * react-app-polyfill for å støtte IE 11 (kan fjernes når det ikke er interresant lenger)
 
 ## Ekstra biblioteker fra npm
-* react-router-dom
+* react-router-dom v4
 * react-modal
 * d3
 * react-plotly
@@ -27,6 +26,8 @@ Create react app oppsettet har ikke noe standard widget funksjonalitet, og gjør
 * `/src/components/visualizations/` Komponenter som brukes for å bygge opp visualiseringene.
 
 ### Oversettelse
+Selve oversettelsene er basert på at bokmål (`nb`) ligg lagret i koden og hvis språket endres til nynorsk (`nb`) hentes oversettelsene fra `/src/translations/nn.json`. Oversettelsesfila kan oppdateres med nye bokmålssettninger med å kjøre `npm run translate`. I enkelte tilfeller er det tall og lignende i settningene der vi bruker erstattningssettninger, typisk på formatet `%max_compare%`. Disse bitene av settningene må ikke oversettes.
+
 Siden alle api requests må sendes på nytt når språket endres, lagrer vi språk i en global variabel som er gjemt i `/src/components/app/Translate.tsx` og kun brukes i den fila som eksporterer funksjonalitet som brukes ellers. Eksportene er:
 * `getLang()/setLang()` som brukes i `LanguagePicker` for at brukeren skal kunne se og endre språk.
 * `<Translate nb="Du har %number% valgte utdanninger" replacements={{"%number%": 6}}/>` Som brukes alle steder der en tekst som bør oversettes (eventuelt med erstattninger)

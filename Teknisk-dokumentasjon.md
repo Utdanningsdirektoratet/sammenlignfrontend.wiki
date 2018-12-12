@@ -16,9 +16,9 @@ Vi har brukt et forholdsvis standard oppsett med [create-react-app](https://gith
 Vi har valgt ulike teknologier til ulike visualiseringer. De enkleste har vi laget i ren html og css, de som enkelt tegnes ut på et koordinatsystem har vi generert svg i react, mens de mer avanserte har blitt laget i 3. parts løsninger som d3 og plotly.
 
 ## Widgets
-Create react app oppsettet har ikke noe standard widget funksjonalitet, og gjør det knotete å lage en egen bundle for widget bruk. Siden mesteparten av koden som bundles fra dette prosjektet er plotly/d3 er det en minimal besparelse å ha sparate bundler for widgets og hovedsiden, så vi lager bare en bundle.
+Create react app oppsettet har ikke noe standard widget funksjonalitet, og gjør det knotete å lage en egen bundle for widget bruk. Siden mesteparten av koden som bundles fra dette prosjektet er plotly/d3 (som stort sett trengs i widget) er det en minimal besparelse å ha sparate bundler for widgets og hovedsiden, så har vi valgt å ikke kjøre eject, men heller scripte oss rundt et standard oppsett.
 
-Løsningen vi valgte å gå for er scripteet `/src/scripts/widget_generator.js` som leser `/build/asset_manifest.json` og genererer `/build/udir_sammenlign_widget.js`. Når `udir_sammenlign_widget.js` blir inkludert på en tredjepart side, vil den legge til script tags på body, og style sheet tags på head slik at all koden for widget blir lastet og kjørt.
+Løsningen vi valgte å gå for er scriptet `/src/scripts/widget_generator.js` som leser `/build/asset_manifest.json` og genererer `/build/udir_sammenlign_widget.js`. Når `udir_sammenlign_widget.js` blir inkludert på en tredjepart side, vil den legge til script tags på body, og style sheet tags på head slik at all koden for widget blir lastet og kjørt.
 
 PS: på grunn av [[create-react-app#5513](https://github.com/facebook/create-react-app/issues/5513) laster `udir_sammenlign_widget.js` foreløpig alle script filene, også de som vi lazy loader på sammenligningsiden (eg plotly.js). Antakelig har ikke det all verden å bety, siden dette uansett vil trengs, og vil laste etter hovedinnholdet på siden widgeten er inkludert på.
 

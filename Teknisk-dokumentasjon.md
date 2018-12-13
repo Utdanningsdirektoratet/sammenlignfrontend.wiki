@@ -20,7 +20,7 @@ Create react app oppsettet har ikke noe standard widget funksjonalitet, og gjør
 
 Løsningen vi valgte å gå for er scriptet `/src/scripts/widget_generator.js` som leser `/build/asset_manifest.json` og genererer `/build/udir_sammenlign_widget.js`. Når `udir_sammenlign_widget.js` blir inkludert på en tredjepart side, vil den legge til script tags på body, og style sheet tags på head slik at all koden for widget blir lastet og kjørt.
 
-PS: på grunn av [[create-react-app#5513](https://github.com/facebook/create-react-app/issues/5513) laster `udir_sammenlign_widget.js` foreløpig alle script filene, også de som vi lazy loader på sammenligningsiden (eg plotly.js). Antakelig har ikke det all verden å bety, siden dette uansett vil trengs, og vil laste etter hovedinnholdet på siden widgeten er inkludert på.
+PS: på grunn av [create-react-app#5513](https://github.com/facebook/create-react-app/issues/5513) laster `udir_sammenlign_widget.js` foreløpig alle script filene, også de som vi lazy loader på sammenligningsiden (eg plotly.js). Antakelig har ikke det all verden å bety, siden dette uansett vil trengs, og vil laste etter hovedinnholdet på siden widgeten er inkludert på.
 
 ## Viktige filer/mapper
 * `/index.tsx` - entry point for webpack. Her rendrer react `<App/>` på `<div id="udir_sammenligning_root_8rBHo7hGy"/>` og `<Widget/>` på <div class="widget".../>

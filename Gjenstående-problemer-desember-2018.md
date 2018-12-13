@@ -1,0 +1,7 @@
+## CORS
+Backend server er feilkonfigurert med hensyn til [CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing), slik at den alltid svarer med eg: `Access-Control-Allow-Origin: http://127.0.0.1:5500`, altså domenet requesten kommer fra. Spesielt sammen med reverse proxy caching er dette ganske dumt, siden den første request til rest/main blir cachet og alle følgende requests får samme `Access-Control-Allow-Origin: http://127.0.0.1:5500` selv om origin i dette tilfellet er en helt annen side. Hvis applikasjonen holstes på flere domener/porter, noe som er veldig aktuelt i forbindelse med utvikling og test, får man da CORS error på andre domener.
+
+For å løse dette middlertidig har vi lagt til en GET parameter ```origin=${window.location.origin}``` for å sørge for at alle domener spør om unike urler.
+
+## Widget
+[[create-react-app#5513](https://github.com/facebook/create-react-app/issues/5513) gjør at `udir_sammenlign_widget.js` inkluderer alle script filer, også de som webpack mener bør lazy loades. Når issuet blir fikset bør `src\scripts\widget_generator.js` oppdateres slik at bare relevante filer lastes i første runde. Antakelig har ikke det all verden å bety, men greit å gjøre ting rett. 

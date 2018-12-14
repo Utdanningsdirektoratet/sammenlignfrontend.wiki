@@ -37,3 +37,7 @@ Siden alle api requests må sendes på nytt når språket endres, lagrer vi spr�
 * `<Translate nb="Du har %number% valgte utdanninger" replacements={{"%number%": 6}}/>` Som brukes alle steder der en tekst som bør oversettes (eventuelt med erstattninger)
 * `TranslateString("Du har %number% valgte utdanninger", {"%number%": 6})`, for de få stedene der man trenger en funksjon og ikke en komponent (eg, `aria-` properties)
 * `TranslateRoot` komponent som sørger for at hele siden rendres på nytt (med alle `componentDidMount` og `fetch` kall når språket endres)
+
+### Beta server konfigurasjon
+Etter ønske fra udir ble bakend url gjordt konfigurerbar ved å sette `window.sammenlignBackendURL` før hovedkoden laster. I bygg steget blir det også generert en `build/config.js` fil som blir inkludert både i index.html og widget.js, slik at `window.sammenlignBackendURL` lett kan konfigureres på en server uten å endre koden og kjøre `npm run build`
+
